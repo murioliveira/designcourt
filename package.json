@@ -1,7 +1,7 @@
 {
   "name": "designcourt",
-  "version": "0.1.0",
-  "description": "An explicit design decision your agent can be held to, plus a deterministic judge that proves the render. Decide, build, judge.",
+  "version": "0.2.0",
+  "description": "The behavioral decision layer and deterministic design arbitrator for AI agents.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -23,10 +23,11 @@
   "scripts": {
     "court": "node src/cli.mjs",
     "judge": "node src/judge/cli.mjs",
+    "render": "node src/vlm/render.mjs",
     "plan": "node src/contract/cli.mjs",
     "bench": "node bench/run-all.mjs",
     "mcp": "node mcp/server.mjs",
-    "test": "node test/all.mjs"
+    "test": "node test/all.mjs && node eval_v02/run_tests.mjs"
   },
   "keywords": [
     "design",
@@ -36,7 +37,11 @@
     "ui",
     "audit",
     "lint",
-    "deterministic"
+    "deterministic",
+    "vlm",
+    "visual-judge",
+    "behavioral-psychology",
+    "ux"
   ],
   "dependencies": {},
   "devDependencies": {}

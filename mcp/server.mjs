@@ -16,13 +16,13 @@ const DECISIONS_DIR = resolve(__dirname, '../decisions');
 
 const SERVER_INFO = {
   name: 'designcourt',
-  version: '0.1.0'
+  version: '0.2.0'
 };
 
 const TOOLS = [
   {
     name: 'designcourt_plan',
-    description: 'Generate an authoritative DesignContract from a brief. Establishes mode, rationale, dials, layout plan with non-repeating families, token rules, and explicit bans before any code is written.',
+    description: 'Generate an authoritative DesignContract from a brief. Establishes mode, rationale, dials, layout plan with non-repeating families, token rules, explicit bans, and behavioral psychology intent (primary action, first value path, cognitive budget).',
     inputSchema: {
       type: 'object',
       required: ['goal'],
@@ -30,13 +30,14 @@ const TOOLS = [
         goal: { type: 'string', description: 'What user problem this page solves' },
         audience: { type: 'string', description: 'Who the target audience is' },
         success_metric: { type: 'string', description: 'Observable success metric' },
-        mode: { type: 'string', enum: ['persuade', 'operate', 'read', 'experience'], description: 'Override auto-inferred mode' }
+        mode: { type: 'string', enum: ['persuade', 'operate', 'read', 'experience'], description: 'Override auto-inferred mode' },
+        version: { type: 'string', enum: ['1.0', '2.0'], description: 'Contract schema version (default: 1.0 for backwards compatibility)' }
       }
     }
   },
   {
     name: 'designcourt_judge',
-    description: 'Audit an HTML/CSS artifact against 38 AI design tells (lexical, color, layout, contrast, hierarchy). Returns pass/fail verdict, slop score, and concrete findings with line numbers and fixes.',
+    description: 'Audit an HTML/CSS artifact against 43 AI design tells and behavioral psychology rules (Hick law competing CTAs, dead empty states, concentric radii, tabular numbers, cognitive overload walls). Returns pass/fail verdict, slop score, and concrete findings with line numbers and fixes.',
     inputSchema: {
       type: 'object',
       properties: {

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Component Library - Concentric Radii Test</title>
+  <style>
+    body { font-family: sans-serif; background: #111827; color: #f9fafb; padding: 40px; }
+    /* Bug DC-503: Card externo tem radius 4px, enquanto o badge interno tem radius 12px (não concêntrico) */
+    .card { background: #1f2937; border-radius: 4px; padding: 24px; max-width: 400px; }
+    .badge { background: #374151; border-radius: 12px; padding: 4px 8px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">PRO</span>
+    <h3>Instância Gerenciada em Produção</h3>
+    <p>Operação contínua com monitoramento comportamental em tempo real.</p>
+  </div>
+</body>
+</html>

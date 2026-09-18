@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>SaaS Analytics Dashboard - Dead Empty State Test</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .card { background: #1e293b; border-radius: 8px; padding: 20px; border: 1px solid #334155; }
+    .empty-state { text-align: center; padding: 48px 16px; color: #94a3b8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Métricas de Conversão em Tempo Real</h2>
+    <!-- Bug DC-502: Empty state sem nenhuma ação de first value (Design da Esperança) -->
+    <div class="empty-state">
+      <h3>Nenhum evento registrado ainda</h3>
+      <p>Aguardando primeiros dados de telemetria da sua aplicação.</p>
+    </div>
+    <!-- Bug DC-504: Tabela com números sem tabular-nums -->
+    <table>
+      <thead>
+        <tr><th>Origem</th><th>Visitantes</th><th>Receita</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Google Ads</td><td>14.820</td><td>R$ 42.150,00</td></tr>
+        <tr><td>Orgânico</td><td>8.340</td><td>R$ 19.420,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1806,6 +1806,221 @@ function declaredTokenValues(contract) {
   };
 }
 
-export const CHECKS = LEXICAL.concat(COLOR_AND_SURFACE, LAYOUT, STRUCTURE, CONTRACT);
+/* -------------------------------------------------------------------------- */
+/* Behavioral and Psychological Checks (v0.2.0)                               */
+/* -------------------------------------------------------------------------- */
+
+const BEHAVIORAL = [
+  makeCheck({
+    id: 'DC-501',
+    tell: 'competing-ctas',
+    severity: 'blocker',
+    title: 'Competing primary call-to-action buttons in same section',
+    why: "Hick's Law violation: two or more primary-styled CTAs in the same block split attention, creating decision paralysis and conversion drop.",
+    run(ctx, push) {
+      const containers = ctx.elements.filter((el) => {
+        if (el.tag === 'section' || el.tag === 'header') return true;
+        const cls = String(el.attrs.class || '').toLowerCase();
+        return /hero|cta|banner|pricing-header|actions/.test(cls);
+      });
+
+      for (const container of containers) {
+        const buttons = ctx.elements.filter((el) => {
+          if (el.tag !== 'button' && el.tag !== 'a') return false;
+          if (D.ancestorsOf(el).indexOf(container) < 0) return false;
+          const cls = String(el.attrs.class || '').toLowerCase();
+          return /(?:^|[-_\s])(primary|btn-primary|button-primary|cta-primary|solid)(?:$|[-_\s])/.test(cls);
+        });
+
+        if (buttons.length >= 2) {
+          const second = buttons[1];
+          push(
+            {
+              line: ctx.lineOf(second.start),
+              selector: D.describeSelector ? D.describeSelector(second) : second.tag,
+              snippet: ctx.html.slice(second.start, Math.min(second.start + 100, second.end || second.start + 100)),
+            },
+            'Demote secondary button to outline, ghost, or text link. Keep exactly one primary action.',
+            "Hick's Law violation: multiple primary actions in same section divide user focus."
+          );
+        }
+      }
+    },
+  }),
+
+  makeCheck({
+    id: 'DC-502',
+    tell: 'dead-empty-state',
+    severity: 'major',
+    title: 'Dead empty state: container lacks action-oriented first value trigger',
+    why: 'The Design of Hope causes abandonment: empty tables, lists, or workspaces without immediate first-value guidance lead to early churn.',
+    run(ctx, push) {
+      const emptyStates = ctx.elements.filter((el) => {
+        const cls = String(el.attrs.class || '').toLowerCase();
+        const id = String(el.attrs.id || '').toLowerCase();
+        return /empty-state|empty-box|zero-state|no-data/.test(cls) || /empty-state|zero-state/.test(id);
+      });
+
+      for (const el of emptyStates) {
+        const hasAction = ctx.elements.some((child) => {
+          if (child.tag !== 'button' && child.tag !== 'a') return false;
+          return D.ancestorsOf(child).indexOf(el) >= 0;
+        });
+        if (!hasAction) {
+          push(
+            {
+              line: ctx.lineOf(el.start),
+              selector: D.describeSelector ? D.describeSelector(el) : el.tag,
+              snippet: ctx.html.slice(el.start, Math.min(el.start + 100, el.end || el.start + 100)),
+            },
+            'Add an immediate action button inside the empty state directing user to create or import their first item.',
+            'Empty state has no actionable pathway to reach first value.'
+          );
+        }
+      }
+    },
+  }),
+
+  makeCheck({
+    id: 'DC-503',
+    tell: 'concentric-radii',
+    severity: 'minor',
+    title: 'Non-concentric nested border radius',
+    why: 'Optical dissonance: nested containers with arbitrary border-radii feel uncrafted. Outer radius must equal inner radius plus padding.',
+    run(ctx, push) {
+      const cards = ctx.elements.filter((el) => {
+        const cls = String(el.attrs.class || '').toLowerCase();
+        return /card|panel|container|box|modal/.test(cls);
+      });
+
+      for (const parent of cards) {
+        const pRadius = ctx.computedProp(parent, 'border-radius');
+        if (!pRadius) continue;
+        const pVal = parseFloat(pRadius.value);
+        if (!pVal || pVal <= 0) continue;
+
+        const children = ctx.elements.filter((child) => {
+          if (child === parent) return false;
+          if (D.ancestorsOf(child).indexOf(parent) < 0) return false;
+          const cCls = String(child.attrs.class || '').toLowerCase();
+          return /badge|avatar|btn|button|thumb|tag/.test(cCls);
+        });
+
+        for (const child of children) {
+          let cVal = null;
+          for (const rule of ctx.rules) {
+            if (rule.isTokenBlock || rule.keyframes) continue;
+            if (D.selectorListMatches(rule.selector, child)) {
+              for (const decl of rule.declarations) {
+                if (decl.prop === 'border-radius') {
+                  const resolved = D.resolveValue(decl.value, ctx.tokens);
+                  const parsed = parseFloat(resolved.value);
+                  if (parsed > 0) cVal = parsed;
+                }
+              }
+            }
+          }
+          if (cVal === null) continue;
+          if (pVal <= cVal) {
+            push(
+              {
+                line: ctx.lineOf(child.start),
+                selector: D.describeSelector ? D.describeSelector(child) : child.tag,
+                snippet: ctx.html.slice(child.start, Math.min(child.start + 80, child.end || child.start + 80)),
+              },
+              'Set outer border-radius equal to inner border-radius plus container padding.',
+              'Concentric radius broken: parent radius is less than or equal to child radius.'
+            );
+            break;
+          }
+        }
+      }
+    },
+  }),
+
+  makeCheck({
+    id: 'DC-504',
+    tell: 'non-tabular-numbers',
+    severity: 'minor',
+    title: 'Display numerals or metrics missing tabular-nums font variant',
+    why: 'Numbers without tabular-nums jitter during updates and misalign columns, creating micro-friction during financial or data scanning.',
+    run(ctx, push) {
+      const tables = ctx.elements.filter((el) => el.tag === 'table');
+      for (const table of tables) {
+        const tds = ctx.elements.filter((el) => el.tag === 'td' && D.ancestorsOf(el).indexOf(table) >= 0);
+        let hasNumericTd = false;
+        let hasTabular = false;
+
+        for (const td of tds) {
+          const text = ctx.html.slice(td.start, td.end).replace(/<[^>]+>/g, '').trim();
+          if (/[0-9]{2,}/.test(text) && /[\$€R%\d]/.test(text)) {
+            hasNumericTd = true;
+            const fontVar = ctx.computedProp(td, 'font-variant-numeric');
+            const fontFam = ctx.computedProp(td, 'font-family');
+            if ((fontVar && fontVar.value.includes('tabular-nums')) || (fontFam && /mono|consolas|cascadia/i.test(fontFam.value))) {
+              hasTabular = true;
+              break;
+            }
+          }
+        }
+
+        if (hasNumericTd && !hasTabular) {
+          push(
+            {
+              line: ctx.lineOf(table.start),
+              selector: 'table',
+              snippet: ctx.html.slice(table.start, Math.min(table.start + 80, table.end || table.start + 80)),
+            },
+            'Add font-variant-numeric: tabular-nums or monospace font family to numeric table columns.',
+            'Numeric data in table lacks tabular alignment for scanning.'
+          );
+        }
+      }
+    },
+  }),
+
+  makeCheck({
+    id: 'DC-505',
+    tell: 'cognitive-overload-wall',
+    severity: 'major',
+    title: 'Cognitive overload: unanchored grid of 4+ identical weight cards',
+    why: 'Wall-of-cards syndrome: 4 or more equal-weight cards in a grid flatten visual hierarchy so the user scans without absorbing any core claim.',
+    run(ctx, push) {
+      const grids = ctx.elements.filter((el) => {
+        const cls = String(el.attrs.class || '').toLowerCase();
+        return /grid|cards|tiers|plans|pricing-grid/.test(cls);
+      });
+
+      for (const grid of grids) {
+        const cards = ctx.elements.filter((el) => {
+          if (D.ancestorsOf(el).indexOf(grid) < 0) return false;
+          const cls = String(el.attrs.class || '').toLowerCase();
+          return /(?:^|[-_\s])(card|tier|plan|pricing-card)(?:$|[-_\s])/.test(cls);
+        });
+
+        if (cards.length >= 4) {
+          const hasAnchor = cards.some((c) => {
+            const cls = String(c.attrs.class || '').toLowerCase();
+            return /featured|popular|active|highlight|primary|accent/.test(cls);
+          });
+
+          if (!hasAnchor) {
+            push(
+              {
+                line: ctx.lineOf(grid.start),
+                selector: D.describeSelector ? D.describeSelector(grid) : grid.tag,
+                snippet: ctx.html.slice(grid.start, Math.min(grid.start + 80, grid.end || grid.start + 80)),
+              },
+              'Anchor the eye: highlight the primary plan or tier with an accent border, badge, or prominent scale.',
+              'Equal-weight card wall induces decision fatigue.'
+            );
+          }
+        }
+      }
+    },
+  }),
+];
+
+export const CHECKS = LEXICAL.concat(COLOR_AND_SURFACE, LAYOUT, STRUCTURE, CONTRACT, BEHAVIORAL);
 
 export default CHECKS;

@@ -294,6 +294,7 @@ export function judgeHtml(options = {}) {
       slop_index: slopIndex,
       layout_families: ctx.families.length,
       contrast_failures: ctx.findings.filter((f) => f.check_id === 'DC-106').length,
+      behavioral_flaws: ctx.findings.filter((f) => f.check_id && f.check_id.startsWith('DC-5')).length,
     },
     verdict,
   };

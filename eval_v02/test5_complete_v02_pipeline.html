@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxo de Faturamento Inteligente</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-subtle: #243248;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --white: #ffffff;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      padding: 32px;
+    }
+    /* Concentric radius: outer 32px = inner 8px + padding 24px */
+    .dashboard-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .badge {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    /* Single primary action with high contrast, secondary action as link */
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-link {
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 14px;
+    }
+    .empty-state {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 36px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    /* First Value trigger inside empty state */
+    .empty-action {
+      margin-top: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    /* Optical number alignment: tabular-nums */
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-panel">
+    <span class="badge">PRODUCAO</span>
+    <h1>Gestão Financeira e Liquidação</h1>
+    <p>Acompanhe liquidações instantâneas com conciliação bancária determinística.</p>
+
+    <div class="hero-actions">
+      <button class="btn-primary" type="button">Emitir Nova Cobrança</button>
+      <a href="#demo" class="btn-link">Ver documentação da API</a>
+    </div>
+
+    <div class="empty-state">
+      <h3>Nenhuma transação pendente</h3>
+      <p>Conecte sua chave Pix para receber a primeira liquidação em menos de 60 segundos.</p>
+      <div class="empty-action">
+        <button class="btn-primary" type="button">Conectar Chave Pix Agora</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Identificador</th><th>Origem</th><th>Status</th><th>Valor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">TX-9042</td><td>Gateway Direto</td><td>Confirmado</td><td class="num">R$ 1.450,00</td></tr>
+        <tr><td class="num">TX-9041</td><td>Checkout Web</td><td>Confirmado</td><td class="num">R$ 820,50</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

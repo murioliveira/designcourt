@@ -1,0 +1,247 @@
+<section id="parte-2">
+  <h2>Parte 2: Impeccable vs HeroUI Pro 'Design Taste' — Anatomia, Promessas e Limites Reais</h2>
+
+  <p>O ecossistema de ferramental de design frontend para agentes autônomos em 2026 bifurcou-se em duas abordagens predominantes: por um lado, linters determinísticos pós-renderização focados em CSS atômico, representados pelo <strong>Impeccable</strong> (desenvolvido por ibelick, v4.1.0, 61 regras determinísticas); por outro, pacotes prescritivos de prompt comercializados sob assinatura, exemplificados pelo <strong>HeroUI Pro "Design Taste"</strong> (78 princípios distribuídos via skill). Ambas as soluções respondem à epidemia visual de "AI slop" — o design genérico e descalibrado gerado por modelos de linguagem padrão —, mas operam sob fortes limitações arquiteturais que comprometem sua viabilidade técnica quando submetidas a benchmarks rigorosos e ambientes de produção escaláveis.</p>
+
+  <h3>1. Análise Técnica do Impeccable (ibelick v4.1.0, 61 regras): Precisão Local e Miopia Estrutural</h3>
+
+  <p>O Impeccable estabeleceu-se como referência no ecossistema open-source de frontend (acumulando mais de 68.000 estrelas no GitHub), destacando-se como ferramenta padrão para auditoria de folhas de estilo. Sua proposta apoia-se em um conjunto de 61 regras analíticas determinísticas com foco estrito em micro-ajustes de CSS, conformidade pontual com padrões de acessibilidade (WCAG AA) e validação de tokens básicos de espaçamento (padding e gap scales).</p>
+
+  <h4>1.1 Onde o Impeccable brilha: Alta Precisão em Escopo Restrito</h4>
+  <p>Nos ensaios empíricos conduzidos no corpus rotulado de 48 páginas (Lane A: Artifact Detectors do benchmark do DesignCourt), o Impeccable confirmou sua reputação de consistência atômica, alcançando uma <strong>precisão de 0.692</strong> no subconjunto delimitado de regras que contempla. Quando a ferramenta sinaliza uma violação direta de contraste — como a combinação inadequada de texto cinza sobre fundo saturado (<code>gray-on-color</code>) ou legibilidade insuficiente (<code>low-contrast</code>) —, o índice de falsos positivos é residual. Essa acurácia advém do fato de que tais regras operam sobre nós folha da árvore de propriedades CSS, aplicando cálculos de luminância relativa diretamente sobre valores hexadecimais explícitos e sem ambiguidades de contexto.</p>
+
+  <h4>1.2 Falhas Estruturais Críticas Medidas no Benchmark</h4>
+  <p>No entanto, a validação empírica detalhada revela limitações funcionais severas que impedem o Impeccable de funcionar como barreira confiável contra o design sintético degradado:</p>
+
+  <ul>
+    <li><strong>Foco míope em tokens microscópicos sem visão da composição macro:</strong> O analisador avalia regras pontuais isoladamente, sem qualquer modelo espacial ou semântico da página. Uma interface pode apresentar uma composição aberrante — como três cards idênticos dispostos lado a lado sem hierarquia primária, heros simétricos sem foco cognitivo e excesso de divisores decorativos —, mas receberá aprovação irrestrita do Impeccable desde que as margens respeitem a escala de 4px/8px e o contraste cromático atinja os limiares mínimos.</li>
+    <li><strong>Taxa de escape de blockers de 40.0%:</strong> No benchmark de 48 artefatos com falhas controladas e casos reais de regressão, <strong>6 de 15 blockers críticos de AI slop escaparam integralmente</strong> da detecção do Impeccable. O caso emblemático ocorreu na página de regressão histórica com gradiente radial roxo em modo escuro declarado por variáveis encadeadas (<code>radial-gradient(120% 120% at 100% 0%, var(--color-primary-soft) 0%, transparent 60%)</code>): por não resolver o grafo de herança de tokens customizados, o Impeccable não acusou a presença do tell visual.</li>
+    <li><strong>Recall ínfimo de 9.7% para tells de IA:</strong> O Impeccable cobre apenas <strong>5 mapeamentos de tells</strong> (restringindo-se a <code>contrast-aa</code>, <code>neon-glow</code> pontual, <code>purple-gradient</code> básico, <code>inter-default</code> e <code>filler-verbs</code> em texto), contra os <strong>38 tells catalogados</strong> e auditados deterministicamente pelo DesignCourt. Padrões endêmicos de IA generativa — como o uso espúrio de trilhos de destaque laterais (<code>accent rail</code>), contornos fosforescentes em cantos, hierarquia de botões descalibrada e ausência de estados de borda — passam completamente despercebidos.</li>
+    <li><strong>Custo computacional desproporcional (57.0s vs 1.5s):</strong> Devido à sobrecarga de inicialização de processos Node.js via <code>npx</code>, serialização intermediária e dependências de AST pesadas, a execução do Impeccable no corpus consumiu <strong>57.0 segundos</strong>. Em contrapartida, o motor determinístico em fluxo único do DesignCourt processou os mesmos 48 arquivos em <strong>1.5 segundos</strong> (uma relação 38x mais veloz). Para fluxos de desenvolvimento com agentes em ciclos contínuos de correção, um delay de quase um minuto por iteração é impeditivo.</li>
+    <li><strong>Ausência total de camada de intenção:</strong> O Impeccable é puramente reativo e atua exclusivamente no código final pronto. Ele não provê nenhuma diretriz sobre a finalidade da interface, não orienta o modelo de linguagem durante a fase de planejamento e não impede que o agente adote arquiteturas visuais disfuncionais antes de disparar o prompt gerador.</li>
+  </ul>
+
+  <h3>2. Análise Técnica do HeroUI Pro 'Design Taste' (78 Princípios em 10 Categorias)</h3>
+
+  <p>O pacote comercial "Design Taste" da HeroUI Pro (versão 1.0.0 auditada a partir do tarball oficial <code>heroui-pro-design-taste.tar.gz</code>, totalizando 20.941 bytes e 3.037 palavras) representa a principal investida de um fornecedor de UI para vender sofisticação de design como serviço orientado a prompts. Contudo, a engenharia reversa de seu conteúdo revela contradições profundas entre sua promessa estética e seu real propósito operacional.</p>
+
+  <h4>2.1 A Desconstrução do Modelo Comercial: "Skills teach, MCP does"</h4>
+  <p>A estratégia comercial da HeroUI é construída em uma estrutura de monetização em três camadas interdependentes:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Camada</th>
+        <th>Artefato Comercial</th>
+        <th>Escopo Declarado</th>
+        <th>Natureza Técnica Real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. API de Componentes</strong></td>
+        <td><code>heroui-react-pro</code></td>
+        <td>Ensina <em>o que existe</em>: anatomia de tags React, parâmetros de props v3 e rotinas de importação.</td>
+        <td>Conformance de API para a biblioteca proprietária de componentes.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Princípios de Taste</strong></td>
+        <td><code>heroui-pro-design-taste</code></td>
+        <td>Ensina <em>como projetar</em>: guia em prosa com 78 regras injetadas no contexto do LLM.</td>
+        <td>Conformance de sistema: regras estilísticas restritas aos componentes da HeroUI.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Servidor de Ferramentas</strong></td>
+        <td>MCP <code>heroui-pro</code></td>
+        <td>Provê <em>detalhe vivo</em>: busca de documentação, CSS BEM e tokens de tema em tempo real.</td>
+        <td>Acesso dinâmico a documentação e recursos sob paywall.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Sob o slogan <em>"Skills teach, MCP does"</em>, o ecossistema HeroUI cobra taxas recorrentes de assinatura por um conjunto de instruções em linguagem natural que, substancialmente, não expressam princípios universais de ergonomia ou design industrial, mas sim conformidade mecânica com a biblioteca de componentes proprietária do fornecedor.</p>
+
+  <h4>2.2 Inventário Real dos 78 Princípios Auditados</h4>
+  <p>A auditoria computacional do arquivo SKILL.md revelou uma distribuição assimétrica dos princípios ao longo de 10 categorias temáticas:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Categoria</th>
+        <th>Qtd. Princípios</th>
+        <th>Total Palavras</th>
+        <th>Escopo Temático e Observações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>General</strong></td>
+        <td>5</td>
+        <td>146</td>
+        <td>Minimalismo funcional, eliminação de texto redundante e clareza visual.</td>
+      </tr>
+      <tr>
+        <td><strong>Spacing &amp; Layout</strong></td>
+        <td>16</td>
+        <td>571</td>
+        <td>Composição de casca de aplicação (app-shell), paddings e grids 4/8px.</td>
+      </tr>
+      <tr>
+        <td><strong>Typography</strong></td>
+        <td>6</td>
+        <td>147</td>
+        <td>Alinhamento óptico, fontes monoespaçadas tabulares e hierarchy scale.</td>
+      </tr>
+      <tr>
+        <td><strong>Color &amp; Theming</strong></td>
+        <td>5</td>
+        <td>160</td>
+        <td>Tokens de superfície semântica e contraste sobre mídias fotográficas.</td>
+      </tr>
+      <tr>
+        <td><strong>Cards &amp; Surfaces</strong></td>
+        <td>10</td>
+        <td>379</td>
+        <td>Anatomia de superfícies, prevenção de shadow stacking e regras de raio.</td>
+      </tr>
+      <tr>
+        <td><strong>Forms &amp; Inputs</strong></td>
+        <td>4</td>
+        <td>99</td>
+        <td>Comportamento de inputs textuais e variantes em superfícies elevadas.</td>
+      </tr>
+      <tr>
+        <td><strong>Buttons &amp; Actions</strong></td>
+        <td>10</td>
+        <td>358</td>
+        <td>Reserva de variante primária e prevenção de layout shift em botões.</td>
+      </tr>
+      <tr>
+        <td><strong>Icons &amp; Decoration</strong></td>
+        <td>3</td>
+        <td>190</td>
+        <td>Uso funcional de separadores e padronização semântica de ícones.</td>
+      </tr>
+      <tr>
+        <td><strong>Navigation &amp; Structure</strong></td>
+        <td>14</td>
+        <td>516</td>
+        <td>Posicionamento de sidebars, toolbars de navegação e breadcrumbs.</td>
+      </tr>
+      <tr>
+        <td><strong>Accessibility</strong></td>
+        <td>5</td>
+        <td>110</td>
+        <td>Tooltips em botões de ícone, cursor customizado e hover honesty.</td>
+      </tr>
+      <tr>
+        <td><strong>Total Auditado</strong></td>
+        <td><strong>78</strong></td>
+        <td><strong>3.037</strong></td>
+        <td><strong>38% concentrado em Spacing &amp; Layout e Navigation (1.087 palavras).</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>A concentração é inequívoca: <strong>38% dos princípios (30 de 78)</strong> e 1.087 palavras destinam-se exclusivamente a estruturar elementos periféricos de dashboards corporativos (barras laterais, menus superiores, badges de avatar e espaçamento externo de contêineres). O "Design Taste" da HeroUI não é um arcabouço para tomada de decisão estratégica de produto; é uma gramática rígida para acomodar telas dentro da moldura convencional do seu próprio design system.</p>
+
+  <h4>2.3 O que o HeroUI Pro Traz de Genuinamente Valioso (Engenharia Absorvível)</h4>
+  <p>Apesar da natureza fechada e do viés comercial, a auditoria do conjunto de regras isolou quatro formulações técnicas e matemáticas de alto valor, que foram integradas como checagens determinísticas de código no ecossistema aberto:</p>
+
+  <ol>
+    <li>
+      <strong>Fórmula determinística de raio aninhado:</strong>
+      <pre><code>raio_externo = raio_interno + padding</code></pre>
+      <p>Previne o clássico defeito visual de "concentricidade quebrada", onde o raio de um contêiner pai e de um elemento filho entram em conflito geométrico, criando cantos aparentemente achatados ou desproporcionais.</p>
+    </li>
+    <li>
+      <strong>Regra anti-shadow-stacking (Prevenção de acúmulo de sombras):</strong>
+      <p>Veta a declaração manual de sombras utilitárias (ex.: <code>box-shadow</code> ou classes como <code>shadow-md</code>) sobre elementos que já possuem tokens intrínsecos de elevação, impedindo que a interface acumule camadas escuras e profundidades artificiais lamacentas.</p>
+    </li>
+    <li>
+      <strong>Proibição de aninhamento espúrio de superfícies (Cards dentro de Cards):</strong>
+      <p>Proíbe a inserção de contêineres do tipo <code>.surface</code> ou cards visuais dentro de outros cards idênticos. Essa regra combate diretamente o vício de agentes de IA de tentar expressar hierarquia criando múltiplas bordas e caixas concêntricas desnecessárias.</p>
+    </li>
+    <li>
+      <strong>Alinhamento óptico de números de display e rigor tabular:</strong>
+      <p>Exigência estrita de <code>font-variant-numeric: tabular-nums</code> em preços, métricas e dados de tabelas dinâmicas, garantindo largura uniforme de caracteres numéricos. Adicionalmente, especifica o uso de <code>leading-none</code> compensado por micro-deslocamento vertical (nudge) para alinhar grandes números de impacto pelo seu centro geométrico real, evitando distorções decorrentes da baseline da fonte.</p>
+    </li>
+  </ol>
+
+  <h4>2.4 O Limite Fatal do HeroUI Pro: "Propósito &gt; Conformidade"</h4>
+  <p>A falha central do modelo HeroUI Pro reflete a tese <strong>"Propósito &gt; Conformidade"</strong>. A ferramenta instrui com precisão <em>o que arrumar</em> nos limites de seu sistema, mas exibe <strong>zero linhas sobre por que projetar determinada interface</strong>:</p>
+
+  <ul>
+    <li><strong>Inexistência da camada de problema, usuário e trade-offs:</strong> Em 3.037 palavras, não há uma única menção ao contexto do usuário, à tarefa crítica em execução, à carga cognitiva envolvida ou aos compromissos de arquitetura da informação. O sistema assume invariavelmente um dashboard estático, aplicando as mesmas regras a aplicações de perfil operacional, relatórios densos de dados ou interfaces de conversão.</li>
+    <li><strong>Ausência absoluta de estados de borda (Empty, Loading, Error):</strong> O documento de 78 princípios não contém nenhuma diretriz sobre o que renderizar durante carregamento de dados, na ocorrência de falhas de rede ou em coleções vazias. A interface gerada é puramente cenográfica, concebida para dados populados estáticos perfeitos.</li>
+    <li><strong>Prescrições conflitantes com a norma de acessibilidade:</strong> Em sua seção de acessibilidade, o documento sugere campos de formulário baseados exclusivamente em <code>aria-label</code> e <code>placeholder</code> para reduzir ocupação de espaço visual, descartando rótulos textuais visíveis. Essa recomendação colide frontalmente com o critério 3.3.2 da WCAG 2.2 (Labels or Instructions), uma vez que o placeholder colapsa assim que o campo recebe foco e texto, desorientando o usuário.</li>
+    <li><strong>Dependência proprietária de ecossistema fechado:</strong> Os princípios são funcionalmente inseparáveis da taxonomia e do runtime da HeroUI Pro, operando como mecanismo de aprisionamento (lock-in) comercial sem capacidade de generalização para bases de código abertas e agnósticas.</li>
+  </ul>
+
+  <h3>3. Confronto Direto: Impeccable vs HeroUI Pro vs DesignCourt</h3>
+
+  <p>A matriz comparativa a seguir sintetiza os três paradigmas concorrentes em frontend para agentes de inteligência artificial em 2026:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dimensão</th>
+        <th>Impeccable (ibelick v4.1.0)</th>
+        <th>HeroUI Pro 'Design Taste'</th>
+        <th>DesignCourt (v0.1.0 / v0.2.0)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Granularidade Operacional</strong></td>
+        <td>Microscópica: focada em regras atômicas de CSS e contraste WCAG AA pontual.</td>
+        <td>Mesoscópica: focada em estrutura de app-shell, navegação e componentes HeroUI.</td>
+        <td>Holística integrada: Contrato formal macro (The Ruling) + 38 tells microscópicos no Juiz.</td>
+      </tr>
+      <tr>
+        <td><strong>Velocidade de Execução</strong></td>
+        <td>Lenta: <strong>57.0 segundos</strong> no corpus de teste (sobrecarga de <code>npx</code> e AST pesada).</td>
+        <td>Inaplicável diretamente: atua como contexto de prompt (custo em tokens e latência de geração).</td>
+        <td>Tempo real: <strong>1.5 segundos</strong> no corpus de teste (zero dependências, streaming determinístico).</td>
+      </tr>
+      <tr>
+        <td><strong>Taxa de Escape de Blockers</strong></td>
+        <td>Alta: <strong>40.0%</strong> de blockers de AI slop não foram detectados (6 de 15 escaparam).</td>
+        <td>Não mensurável deterministicamente (suscetível a alucinações e perda de atenção do LLM).</td>
+        <td>Mínima: <strong>6.7%</strong> de taxa de escape (apenas 1 blocker sutil escapou no benchmark).</td>
+      </tr>
+      <tr>
+        <td><strong>Recall de Tells de IA</strong></td>
+        <td>Reduzido: <strong>9.7%</strong> de recall (cobre apenas 5 mapeamentos de antipadrões).</td>
+        <td>Zero verificação: conjunto em prosa sem mecanismo de validação de saída.</td>
+        <td>Amplo: <strong>79.6%</strong> de recall (cobre 38 assinaturas comportamentais de AI slop).</td>
+      </tr>
+      <tr>
+        <td><strong>Camada de Intenção (Pré-Prompt)</strong></td>
+        <td>Inexistente: puramente forense e restrito à pós-renderização.</td>
+        <td>Parcial e estilística: instrui o layout visual, mas omite objetivos e modos de usuário.</td>
+        <td>Nativa e vinculativa: define modos (Persuade, Operate, Read, Experience) antes do build.</td>
+      </tr>
+      <tr>
+        <td><strong>Dependência de Ecossistema</strong></td>
+        <td>Agnóstico e open-source (MIT).</td>
+        <td>Proprietário e pago: requer assinatura, tokens de autorização e runtime React fechado.</td>
+        <td>Totalmente agnóstico e aberto: executável CLI com zero dependências externas de runtime.</td>
+      </tr>
+      <tr>
+        <td><strong>Cobertura de Estados de Borda</strong></td>
+        <td>Inexistente (apenas nós CSS estáticos e ausência de tags pontuais).</td>
+        <td>Zero: nenhuma menção a estados de loading, empty states ou falhas em 3.037 palavras.</td>
+        <td>Obrigatória por contrato: exige estados funcionais explícitos (Empty, Loading, Error).</td>
+      </tr>
+      <tr>
+        <td><strong>Modelo de Verificação</strong></td>
+        <td>Linter estático mecânico pós-código.</td>
+        <td>Injeção de prompt em linguagem natural (não verificável por scripts).</td>
+        <td>Loop Fechado: Contrato vinculativo &rarr; Código &rarr; Juiz determinístico &rarr; VLM Taste Loop.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Em conclusão, enquanto o Impeccable opera como um corretor ortográfico superficial que ignora o enredo da interface e o HeroUI Pro comercializa um manual de estilo engessado para seu próprio ecossistema, o DesignCourt consolida a arquitetura necessária para a engenharia de frontend moderna: vincula o agente a um contrato de design com propósito claro antes da escrita do código, e submete a saída a um juiz determinístico ultrarrápido que extirpa as assinaturas do AI slop com rigor matemático e sem dependências comerciais.</p>
+</section>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Pricing Grid - Wall of Cards Test</title>
+  <style>
+    body { font-family: sans-serif; background: #0d1117; color: #c9d1d9; padding: 40px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .pricing-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; }
+    .price { font-size: 24px; font-weight: 700; color: #fff; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Planos Transparentes para Qualquer Escala</h2>
+    <!-- Bug DC-505: Parede de 4 cards com peso idêntico sem nenhuma âncora de atenção -->
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">R$ 49/mês</div>
+        <p>Para projetos individuais e protótipos rápidos.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Growth</h3>
+        <div class="price">R$ 149/mês</div>
+        <p>Para times em início de tração comercial.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Scale</h3>
+        <div class="price">R$ 399/mês</div>
+        <p>Para operações com alta demanda e múltiplos agentes.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Enterprise</h3>
+        <div class="price">Sob Consulta</div>
+        <p>Infraestrutura dedicada com SLA garantido.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

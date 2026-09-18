@@ -1,0 +1,374 @@
+<section id="parte-1">
+  <h2>Parte 1: DesignCourt — Anatomia, Contrato Explícito, Juiz Determinístico e VLM Taste Loop</h2>
+
+  <p>
+    A crise central da geração autônoma de interfaces por inteligência artificial em 2026 não reside na falta de referências visuais ou na incompetência de escrita de código pelos Modelos de Linguagem de Larga Escala (LLMs). O gargalo analítico e prático está na <strong>ausência de uma camada formal de decisão anterior à renderização</strong> e na <strong>incapacidade de auditoria visual determinística pós-geração</strong>.
+  </p>
+
+  <p>
+    Quando um agente de IA recebe um prompt genérico sem restrições matemáticas e semânticas prévias, ele opera por probabilidade estatística pura. O resultado inevitável é a projeção da mediana de seu dataset de treinamento: gradientes roxos ou índigo sobre fundo escuro, bordas com brilho neon difuso, tipografia descalibrada com a fonte Inter em escala padrão, e três cards de largura idêntica enfileirados horizontalmente. Esse padrão repetitivo — vulgarmente catalogado como <em>AI slop</em> — degrada a confiança do usuário técnico e impede a entrega de código pronto para produção corporativa.
+  </p>
+
+  <p>
+    O <strong>DesignCourt</strong> introduz uma ruptura metodológica baseada no paradigma <strong>Decide, Build, Judge</strong>. Em vez de permitir que o agente adivinhe a direção de arte e a densidade informacional, o sistema divide o ciclo de vida do design em três camadas integradas:
+  </p>
+
+  <ol>
+    <li><strong>O Contrato Explícito (The Ruling / <code>plan</code>):</strong> uma especificação formal em JSON que congela modo, balizadores ergonômicos (<em>dials</em>), distribuição topológica de seções, tokens e proibições mecânicas antes da primeira linha de HTML ser sintetizada.</li>
+    <li><strong>O Juiz Determinístico (The Judge / <code>judge</code>):</strong> um motor estático de análise sintática e semântica com 38 verificações rigorosas, tempo de resposta na escala de milissegundos e dependência zero de pacotes externos.</li>
+    <li><strong>O Loop VLM de Gosto Visual (The Taste Loop / v0.2.0):</strong> uma auditoria em navegador headless aliada a um modelo de visão para julgar hierarquia tonal, ritmo espacial e maturidade de componentes que linters estáticos são cegos para perceber.</li>
+  </ol>
+
+  <hr>
+
+  <h3>1.1 A Tese Central: Erradicar a Adivinhação do LLM</h3>
+
+  <p>
+    Em fluxos tradicionais baseados em prompts como <em>"crie um dashboard moderno para despacho logístico"</em>, o modelo assume premissas arbitrárias. Ele não sabe se a tela será utilizada por um operador sob iluminação fluorescente lidando com incidentes em frações de segundo ou por um executivo navegando em um tablet durante uma apresentação comercial.
+  </p>
+
+  <blockquote>
+    "Um agente sem camada de decisão projeta a média do dataset: degradê roxo, bordas brilhantes e 3 cards iguais. O papel da arquitetura de compilador de design não é sugerir melhorias vagas, mas emitir um contrato vinculante e reprovar mecanicamente qualquer desvio na fronteira de renderização."
+  </blockquote>
+
+  <p>
+    O DesignCourt substitui essa indeterminação estocástica por 23 decisões de design compiladas no núcleo do sistema. Essas decisões determinam proporção tipográfica, paleta semântica estrita, cadência de layouts e rejeição explícita de artifícios decorativos desprovidos de utilidade funcional.
+  </p>
+
+  <hr>
+
+  <h3>1.2 Camada 1: O Contrato Explícito (The Ruling)</h3>
+
+  <p>
+    O contrato formal (definido em <code>spec/contract.schema.md</code> e gerado programmaticamente via <code>src/contract/plan.mjs</code>) é o documento orientador que alimenta a janela de contexto do agente. Se o agente violar qualquer cláusula desse contrato, o artefato é sumariamente rejeitado pelo juiz estático na fase de teste.
+  </p>
+
+  <h4>Os Quatro Modos Formais de Operação</h4>
+  <p>
+    O contrato rejeita o conceito de "design universal". Cada artefato deve declarar obrigatoriamente um entre quatro modos formais:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Modo</th>
+        <th>Objetivo Primário</th>
+        <th>Escala Tipográfica</th>
+        <th>Estratégia de Tokens e Cor</th>
+        <th>Famílias Composicionais Típicas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>persuade</code></td>
+        <td>Conversão, clareza editorial de proposta de valor e impacto retórico.</td>
+        <td>Major Third (1.250). Forte contraste entre display headings e corpo.</td>
+        <td>Um único acento cromático saturado ou quente; neutros com alto contraste e zero preto puro (#000000).</td>
+        <td><code>split-asymmetric</code>, <code>statement-stat</code>, <code>proof-grid</code>, <code>side-by-side-comparison</code>, <code>close-action</code>.</td>
+      </tr>
+      <tr>
+        <td><code>operate</code></td>
+        <td>Produtividade extrema, leitura ultra-rápida de telemetria e operação contínua.</td>
+        <td>Minor Second (1.067). Escala ultracompacta (11px a 16px; teto estrito em 20px).</td>
+        <td>Paleta estritamente semântica de estado (âmbar, vermelho, esmeralda, azul de foco). Zero cor decorativa. Numerais tabulares/monospace.</td>
+        <td><code>metric-strip</code>, <code>dense-data-table</code>, <code>split-detail-pane</code>, <code>status-queue</code>, <code>command-palette</code>.</td>
+      </tr>
+      <tr>
+        <td><code>read</code></td>
+        <td>Absorção prolongada de texto, redução de fadiga cognitiva e rigor editorial.</td>
+        <td>Perfect Fourth (1.333). Corpo padrão de 18px, entrelinha de 1.6 e medida fixa de 65 caracteres (65ch).</td>
+        <td>Fundo em pergaminho suave ou papel natural; tinta editorial profunda (azul-marinho escuro ou grafite).</td>
+        <td><code>title-byline-strip</code>, <code>key-findings-deck</code>, <code>longform-text-spine</code>, <code>data-exhibit</code>, <code>citation-register</code>.</td>
+      </tr>
+      <tr>
+        <td><code>experience</code></td>
+        <td>Imersão narrativa, metáfora de marca e ambientação contextualizada.</td>
+        <td>Golden Ratio (1.618). Saltos dramáticos de escala entre estações de visualização.</td>
+        <td>Paleta atmosférica derivada do tema (ex.: abissal, cósmica); gradação sutil de neutros com preservação de contraste.</td>
+        <td><code>narrative-spine</code>, <code>full-bleed-station</code>, <code>interactive-threshold</code>, <code>data-artifact</code>, <code>coda-register</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Balizadores Quantitativos: Os Dials (1 a 5)</h4>
+  <p>
+    Em vez de adjetivos ambíguos como "faça algo limpo e inovador", o contrato exige valores inteiros escalonados de 1 a 5 para quatro eixos dimensionais:
+  </p>
+  <ul>
+    <li><strong><code>expressiveness</code>:</strong> modulação da personalidade de marca vs. neutralidade mecânica pura.</li>
+    <li><strong><code>density</code>:</strong> empacotamento de dados por polegada quadrada (nível 5 em <code>operate</code>, nível 1 em <code>experience</code>).</li>
+    <li><strong><code>motion</code>:</strong> complexidade das transições cinéticas (limitado estritamente por gates de <code>prefers-reduced-motion</code>).</li>
+    <li><strong><code>ornament</code>:</strong> permissão para elementos de profundidade e texturas de superfície (reduzido a 1 em superfícies de controle crítico).</li>
+  </ul>
+
+  <h4>Planejamento Topológico Anti-Repetição</h4>
+  <p>
+    A principal assinatura de código gerado por IA preguiçosa é a repetição simétrica de containers idênticos. O DesignCourt formaliza invariantes matemáticas estritas em seu schema de contrato:
+  </p>
+  <ol>
+    <li>Em páginas com 5 ou mais seções, são obrigatórias pelo menos <strong>3 famílias composicionais distintas</strong>.</li>
+    <li><strong>Proibição de adjacência:</strong> duas seções adjacentes jamais podem compartilhar a mesma família arquitetural (ex.: um <code>split-asymmetric</code> não pode ser seguido por outro <code>split-asymmetric</code>; deve alternar para <code>metric-strip</code>, <code>dense-data-table</code> ou <code>proof-grid</code>).</li>
+  </ol>
+
+  <h4>Token Plan Semântico e Cláusula de Invalidação <code>not_for</code></h4>
+  <p>
+    O contrato estabelece o <strong>Token Plan</strong>, mapeando o papel ontológico de cada tom de cor e cada patamar tipográfico, e uma lista de <strong>Bans Mecânicos</strong> pré-compilados.
+  </p>
+  <p>
+    Elemento crucial da maturidade do contrato é o campo obrigatório <code>not_for</code>. Um contrato de design que não consegue explicitar onde ele falha não é uma decisão técnica válida, mas uma peça publicitária. Se um contrato configurado para <code>operate</code> tentar ser empregado em uma landing page B2C, ele é formalmente inválido perante a especificação:
+  </p>
+
+<pre><code>{
+  "contract_version": "1.0",
+  "brief": {
+    "goal": "Despacho operacional em tempo real de frotas urbanas",
+    "audience": "Operadores de logística e tráfego sob alta pressão",
+    "success_metric": "Redução do tempo de reação a incidentes abaixo de 4 segundos"
+  },
+  "mode": "operate",
+  "rationale": {
+    "problem": "Operador precisa monitorar 120 veículos simultâneos sem scroll excessivo",
+    "user": "Despachante em estação de múltiplos monitores",
+    "trade_off": "Priorização estrita de densidade tabular e velocidade de escaneamento sobre ornamentos visuais"
+  },
+  "dials": {
+    "expressiveness": 1,
+    "density": 5,
+    "motion": 1,
+    "ornament": 1
+  },
+  "layout_plan": [
+    { "section": "kpi-bar", "family": "metric-strip", "why": "Visibilidade instantânea de SLA sem deslocamento visual" },
+    { "section": "live-dispatch", "family": "dense-data-table", "why": "Ordenação tabular compacta com células monocromáticas" },
+    { "section": "telemetry-drawer", "family": "split-detail-pane", "why": "Inspeção detalhada de veículo selecionado sem perder contexto" }
+  ],
+  "token_plan": {
+    "accent": "Azul de foco #0284c7; status semânticos âmbar #d97706, vermelho #dc2626 e verde #059669",
+    "neutrals": "Cinza ardósia em camadas; linhas de grade em #334155; fundo em #0f172a",
+    "type_scale": "Minor second (1.067): 11px dados, 13px base, máximo 16px em cabeçalhos de bloco"
+  },
+  "bans": [
+    "purple-gradient",
+    "neon-glow",
+    "three-equal-cards",
+    "fake-screenshot",
+    "filler-verbs",
+    "em-dash"
+  ],
+  "not_for": "Não utilizar para landing pages institucionais, marketing de conversão ou leitura de relatórios longform."
+}</code></pre>
+
+  <hr>
+
+  <h3>1.3 Camada 2: O Juiz Determinístico (The Judge)</h3>
+
+  <p>
+    O componente <code>judge</code> (implementado em <code>src/judge/</code> a partir do catálogo oficial <code>spec/CHECKS.md</code>) atua como um compilador e linter estático de conformidade visual. Ao contrário de ferramentas convencionais baseadas em LLMs avaliadores — que sofrem de alucinação e variação estocástica entre execuções —, o juiz do DesignCourt é <strong>100% determinístico, sem chamadas de rede e sem dependências em tempo de execução (zero npm runtime dependencies)</strong>.
+  </p>
+
+  <h4>Arquitetura dos 38 Checks Mecânicos</h4>
+  <p>
+    O sistema varre a árvore sintática do HTML e as regras de CSS em um único passo através de um analisador sintático enxuto (<code>src/judge/dom.mjs</code>). O catálogo de 38 checks divide-se em 5 domínios fundamentais:
+  </p>
+
+  <ul>
+    <li><strong>DC-0xx (Léxico e Cópia):</strong> intercepta o travessão em-dash/en-dash (<code>DC-001</code>, tell número 1 de modelos de linguagem), verbos inflados e corporativistas como <em>"elevate"</em>, <em>"supercharge"</em> e <em>"seamless"</em> (<code>DC-002</code>), nomes fictícios padrão como Jane Doe/Acme (<code>DC-003</code>), números com precisão falsa não comprovada como "99.99%" ou "4.1x" (<code>DC-004</code>) e inputs sem labels semânticos (<code>DC-008</code>).</li>
+    <li><strong>DC-1xx (Superfície, Cor e Contraste):</strong> barra o degradê roxo de IA (<code>DC-101</code>), sombras brilhantes de saturação neon (<code>DC-102</code>), o clichê "premium consumer" de bege + latão + sangue-de-boi (<code>DC-103</code>), o uso preguiçoso da fonte Inter como padrão não intencional (<code>DC-104</code>), valores hexadecimais literais fora do bloco de tokens (<code>DC-105</code>) e violações matemáticas de contraste WCAG AA abaixo de 4.5:1 (<code>DC-106</code>).</li>
+    <li><strong>DC-2xx (Topologia de Layout):</strong> detecta e bloqueia a trindade simétrica de 3 cards iguais na mesma linha (<code>DC-201</code>), ziguezagues repetitivos de imagem-texto (<code>DC-202</code>), bento grids com células vazias ou dimensões clones (<code>DC-203</code>) e baixa diversidade de famílias de layout na página (<code>DC-206</code>).</li>
+    <li><strong>DC-3xx (Estrutura e Higiene):</strong> barra telas simuladas montadas via divs sem conteúdo real (<code>DC-304</code>), excesso de <em>eyebrows</em> decorativos numerados (<code>DC-301</code>, <code>DC-307</code>), animações disparadas por ouvintes crus de scroll sem debounce/transform (<code>DC-310</code>), transições em largura/altura física geradoras de jank (<code>DC-311</code>) e ausência de media query para redução de movimento (<code>DC-312</code>).</li>
+    <li><strong>DC-4xx (Aderência ao Contrato):</strong> valida se existem tokens fora do plano aprovado (<code>DC-401</code>), desvio arquitetural de famílias de seção em relação ao planejado (<code>DC-402</code>) e violação explícita de proibições listadas no contrato (<code>DC-403</code>).</li>
+  </ul>
+
+  <h4>Auditoria de Desempenho e Benchmarks Comprovados</h4>
+  <p>
+    O DesignCourt opera sob a postura de falsificação estrita: hipóteses são descartadas a menos que comprovadas em corpus rotulado real. A suíte <code>npm run bench</code> submete 48 páginas (39 pares sintéticos de injeção adversarial, 8 páginas reais curadas e 1 caso histórico de regressão) ao escrutínio comparativo contra o <strong>Impeccable</strong> (ferramenta de mercado com 61 regras e mais de 68 mil estrelas) e a <strong>gate_baseline</strong> legada:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ferramenta / Mecanismo</th>
+        <th>Cobertura de Tells</th>
+        <th>Precisão</th>
+        <th>Recall</th>
+        <th>Macro F1</th>
+        <th>Blocker Escape Rate</th>
+        <th>Tempo de Execução</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>gate_baseline</strong> (designkit v1)</td>
+        <td>7 tells lexicais</td>
+        <td>0.057</td>
+        <td>0.118</td>
+        <td>0.077</td>
+        <td>100.0% (15/15 escaparam)</td>
+        <td>8.4s</td>
+      </tr>
+      <tr>
+        <td><strong>Impeccable</strong> (v4.1.0)</td>
+        <td>5 mapeamentos de tell</td>
+        <td><strong>0.692</strong></td>
+        <td>0.097</td>
+        <td>0.170</td>
+        <td>40.0% (6/15 escaparam)</td>
+        <td>57.0s</td>
+      </tr>
+      <tr>
+        <td><strong>DesignCourt Judge</strong> (v0.1.0)</td>
+        <td><strong>38 tells mecânicos</strong></td>
+        <td>0.454</td>
+        <td><strong>0.796</strong></td>
+        <td><strong>0.578</strong></td>
+        <td><strong>6.7%</strong> (1/15 escapou)</td>
+        <td><strong>1.5s</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    A análise empírica dos dados revela três conclusões fundamentais de engenharia:
+  </p>
+  <ul>
+    <li><strong>Queda Drástica na Fuga de Bloqueadores (Blocker Escape Rate):</strong> enquanto o gate original deixava passar 100% dos blockers e o Impeccable deixava escapar 40%, o DesignCourt reduziu a evasão para apenas <strong>6.7%</strong>. Dos 15 artefatos deliberadamente contaminados com falhas graves de design, apenas 1 caso anômalo escapou (um agrupamento de cards aninhados via flexbox em vez de CSS grid, reportado de forma transparente no relatório do benchmark).</li>
+    <li><strong>Superioridade Massiva de Recall:</strong> 79.6% contra 9.7% do Impeccable. Ferramentas concorrentes focam exclusivamente em contrastes pontuais e micro-espaçamento, negligenciando completamente a macro-estrutura da interface (anti-padrões de ziguezague, bento grids malformados e clichês lexicais).</li>
+    <li><strong>Eficiência Computacional:</strong> 1.5 segundos versus 57.0 segundos do Impeccable. Como o DesignCourt evita o overhead de compilação de ASTs pesados de terceiros e resolve propriedades CSS com uma máquina de estados linear direta, ele executa 38 vezes mais rápido, permitindo validações contínuas a cada salvamento no editor.</li>
+  </ul>
+
+  <h4>O Caso Concreto da Regressão Fechada: O Gradiente Roxo Mascarado</h4>
+  <p>
+    A razão primordial que motivou a construção do DesignCourt foi uma falha real detectada no repositório de design do produto original. O documento <code>DESIGN.md</code> proibia expressamente o "degradê roxo de IA". Não obstante, o arquivo de estilos continha a seguinte declaração em produção:
+  </p>
+
+<pre><code>/* styles/layout.css:323 */
+.hero-glow {
+  background: radial-gradient(120% 120% at 100% 0%, var(--color-primary-soft) 0%, transparent 60%);
+}</code></pre>
+
+  <p>
+    Quando o script de checagem legado (<code>anti-slop-check.py</code>) executava, ele retornava:
+  </p>
+
+<pre><code>ANTI-SLOP: PASS (168 checks, 24 files, 0 failures)</code></pre>
+
+  <p>
+    A proibição existia em prosa, mas <strong>nunca havia sido mecanizada</strong>. O validador antigo realizava apenas um <code>regex</code> ingênuo procurando palavras-chave como <code>purple</code> ou <code>#8b5cf6</code>. Como a cor estava encapsulada dentro de <code>var(--color-primary-soft)</code>, que por sua vez resolvia para <code>--c-primary-50: #eef2ff</code>, o degradê roxo/índigo violava o design sem ser notado.
+  </p>
+  <p>
+    O <code>designcourt judge</code> resolve a árvore de variáveis do CSS, converte os valores em coordenadas HSL e submete o resultado à verificação de intervalo físico de matiz e saturação:
+  </p>
+
+<pre><code>export const PURPLE_GRADIENT_BAN = {
+  hueMin: 225,
+  hueMax: 300,
+  satMin: 0.35,
+  alphaMin: 0.02,
+  note: 'HSL hue 225 to 300 com saturacao acima de 0.35'
+};</code></pre>
+
+  <p>
+    Como <code>#eef2ff</code> apresenta matiz HSL de 225.9° e saturação de 1.0 (100%), o juiz do DesignCourt aponta a violação cirurgicamente:
+  </p>
+
+<pre><code>[BLOCKER] DC-101 (purple-gradient): Purple, violet or indigo gradient
+  Line 47: background: radial-gradient(120% 120% at 100% 0%, var(--color-primary-soft)... | stop #eef2ff
+  Fix: Replace the purple stop with a neutral surface or the single declared accent.</code></pre>
+
+  <hr>
+
+  <h3>1.4 Camada 3: O Loop VLM de Gosto Visual (v0.2.0 - The Taste Loop)</h3>
+
+  <p>
+    Embora o juiz determinístico capture 79.6% dos desvios estruturais e léxicos, a engenharia de software de design depara-se com uma limitação epistemológica conhecida como o <strong>Paradoxo do Linter</strong>:
+  </p>
+
+  <blockquote>
+    "Um arquivo HTML e CSS pode obter 100% de aprovação estática em todos os 38 checks do juiz — contrastes válidos, tokens declarados, sem degradês proibidos, sem textos genéricos — e ainda assim renderizar na tela uma interface tosca, desproporcional, visualmente desbalanceada ou com sensação crua de protótipo inacabado."
+  </blockquote>
+
+  <p>
+    Propriedades como proporção óptica, peso visual de blocos vazios, micro-espaçamentos harmônicos e maturidade perceptiva de componentes só existem <strong>após o cálculo da renderização do motor de layout do browser</strong>. Para solucionar essa lacuna, a versão v0.2.0 do DesignCourt incorporou o loop VLM de crítica estética (implementado em <code>src/vlm/render.mjs</code> e padronizado na skill <code>designcourt-vlm-loop</code>).
+  </p>
+
+  <h4>Pipeline de Captura Headless Determinística</h4>
+  <p>
+    O fluxo dispensa servidores web externos. Utilizando binários locais do Chrome ou Edge em modo headless, a função <code>captureArtifactScreenshot()</code> gera capturas estritamente controladas em resolução desktop padrão (1440x900px) e mobile (390x844px):
+  </p>
+
+<pre><code>execFileSync(browser, [
+  '--headless',
+  '--disable-gpu',
+  '--hide-scrollbars',
+  '--window-size=1440,900',
+  `--screenshot=${absOut}`,
+  fileUrl
+], { stdio: 'pipe' });</code></pre>
+
+  <h4>As Cinco Dimensões Críticas da Avaliação VLM</h4>
+  <p>
+    O bitmap resultante é submetido a um modelo de visão computacional (VLM) instruído sob a ótica de um Staff Product Designer com régua de produtos líderes de mercado (como Linear, Stripe e Raycast). O artefato recebe notas de 1 a 10 nas seguintes dimensões:
+  </p>
+
+  <ol>
+    <li><strong><code>surface_hierarchy</code> (Hierarquia de Superfície):</strong> avalia se a profundidade e o empilhamento das camadas são delimitados por variações tonais sutis de fundo em vez de bordas duras de 1px espalhadas indiscriminadamente.</li>
+    <li><strong><code>typography_polish</code> (Polimento Tipográfico):</strong> examina o ritmo da escala tipográfica, alinhamento óptico de numerais, ausência de rótulos colados a valores e ausência de quebras de linha artificiais ou textos truncados.</li>
+    <li><strong><code>spatial_rhythm</code> (Ritmo Espacial):</strong> valida respiro e proporção de margens e preenchimentos; verifica se títulos estruturais de wireframe (ex.: "Conteúdo Principal", "Área de Filtros") foram erradicados da UI final.</li>
+    <li><strong><code>component_maturity</code> (Maturidade dos Componentes):</strong> inspeciona se botões, inputs, abas e tabelas parecem elementos de um produto em produção real, dotados de estados visuais refinados, ou widgets nativos crus de demonstração.</li>
+    <li><strong><code>color_restraint</code> (Parcimônia Cromática):</strong> confirma se as cores são estritamente semânticas e acessíveis em temas escuros/claros, banindo acentos arbitrários não justificados pelo fluxo da tarefa.</li>
+  </ol>
+
+  <h4>O Ciclo Iterativo de Auto-Correção</h4>
+  <p>
+    A resposta do VLM é serializada em JSON rígido. Para receber a chancela <strong>SHIP</strong>, o artefato precisa alcançar <code>overall_taste_score &gt;= 8.0</code> e pontuação mínima de 7.0 em cada uma das cinco dimensões.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Veredicto</th>
+        <th>Critério Numérico</th>
+        <th>Ação do Agente Autônomo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SHIP</strong></td>
+        <td><code>overall &gt;= 8.0</code> e todas as dimensões &gt;= 7.0</td>
+        <td>Artefato aprovado para deploy e integração com o repositório principal.</td>
+      </tr>
+      <tr>
+        <td><strong>REVISE</strong></td>
+        <td><code>overall</code> entre 6.0 e 7.9 ou nota pontual &lt; 7.0</td>
+        <td>Agente lê a lista <code>concrete_fixes</code> emitida pelo VLM, aplica correções no código-fonte e aciona re-render imediato.</td>
+      </tr>
+      <tr>
+        <td><strong>REJECT</strong></td>
+        <td><code>overall &lt; 6.0</code> ou múltiplas dimensões críticas abaixo de 5.0</td>
+        <td>Descarte da composição; agente é forçado a re-executar a etapa de Ruling com nova família de layout.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <h3>1.5 Conclusão da Parte 1: A Síntese do Paradigma "Decide, Build, Judge"</h3>
+
+  <p>
+    A arquitetura do DesignCourt demonstra que a geração de interfaces por inteligência artificial não atinge maturidade através do aumento contínuo de parâmetros de linguagem natural no prompt, mas pela <strong>formalização de restrições determinísticas e de inspeção multimodal</strong>.
+  </p>
+
+  <p>
+    O ciclo <strong>Decide, Build, Judge</strong> estrutura a única cadeia reprodutível para agentes autônomos em 2026:
+  </p>
+
+  <ol>
+    <li><strong>Decide (The Ruling):</strong> Antes de codificar, emite-se um contrato rígido com modo formal, balizadores de densidade, token plan semântico, famílias composicionais obrigatórias e cláusulas de negação <code>not_for</code>. O espaço de busca estocástica do modelo é drasticamente contido.</li>
+    <li><strong>Build:</strong> O agente de código constrói o artefato estritamente vinculado aos limites e seletores declarados na especificação.</li>
+    <li><strong>Judge (Juiz Determinístico + VLM Taste Loop):</strong> O analisador estático instantâneo de 38 checks garante conformidade léxica, contraste e eliminação dos vícios probabilísticos em 1.5 segundo. Em seguida, a captura headless e o modelo de visão avaliam a harmonia perceptiva da interface renderizada.</li>
+  </ol>
+
+  <p>
+    Caso ocorra qualquer desvio, o ciclo se retroalimenta com diagnósticos exatos de linha, seletores e correções prescritivas, transformando a síntese de UI de uma loteria criativa em um processo de engenharia de alta fidelidade.
+  </p>
+</section>

@@ -10,6 +10,33 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DECISIONS_DIR = join(__dirname, '..', '..', 'decisions');
 
+export const BEHAVIORAL_CONFIG = {
+  persuade: {
+    psychological_goal: 'confidence',
+    cognitive_budget: 2,
+    primary_action: 'Start trial or calculate instant ROI',
+    first_value_path: 'Interactive product demonstration or immediate sandbox access'
+  },
+  operate: {
+    psychological_goal: 'control',
+    cognitive_budget: 4,
+    primary_action: 'Filter queue or inspect active critical incident',
+    first_value_path: 'Zero-friction triage of top-priority alert without onboarding modal'
+  },
+  read: {
+    psychological_goal: 'clarity',
+    cognitive_budget: 1,
+    primary_action: 'Read core thesis or copy executive summary',
+    first_value_path: 'Instant access to key findings above the fold'
+  },
+  experience: {
+    psychological_goal: 'delight',
+    cognitive_budget: 2,
+    primary_action: 'Begin visual exploration journey',
+    first_value_path: 'Sensorial interactive trigger within the first 3 seconds'
+  }
+};
+
 export const UNIVERSAL_BANS = [
   'em-dash',
   'purple-gradient',
@@ -140,7 +167,7 @@ export function plan(briefInput, options = {}) {
   }
 
   const contract = {
-    contract_version: '1.0',
+    contract_version: options.version || '1.0',
     brief: {
       goal: brief.goal,
       audience: brief.audience || 'Target audience for this surface',
@@ -153,7 +180,11 @@ export function plan(briefInput, options = {}) {
     token_plan: { ...cfg.token_plan },
     bans,
     not_for: cfg.not_for,
-    decisions_used: decisionsUsed
+    decisions_used: decisionsUsed,
+    behavioral_intent: {
+      ...BEHAVIORAL_CONFIG[mode],
+      ...(options.behavioral_intent || {})
+    }
   };
 
   const validation = validateContract(contract);

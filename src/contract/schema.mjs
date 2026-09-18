@@ -7,7 +7,9 @@ export function validateContract(c) {
   const errors = [];
   if (!c || typeof c !== 'object') return { valid: false, errors: ['Contract must be an object'] };
 
-  if (c.contract_version !== '1.0') errors.push('contract_version must be "1.0"');
+  if (c.contract_version !== '1.0' && c.contract_version !== '2.0') {
+    errors.push('contract_version must be "1.0" or "2.0"');
+  }
 
   if (!c.brief || typeof c.brief !== 'object') {
     errors.push('brief must be an object');
@@ -97,6 +99,26 @@ export function validateContract(c) {
 
   if (!Array.isArray(c.decisions_used) || c.decisions_used.length < 1) {
     errors.push('decisions_used must be array of at least 1 decision id');
+  }
+
+  if (c.contract_version === '2.0' || c.behavioral_intent) {
+    if (!c.behavioral_intent || typeof c.behavioral_intent !== 'object') {
+      errors.push('behavioral_intent must be an object');
+    } else {
+      if (typeof c.behavioral_intent.primary_action !== 'string' || c.behavioral_intent.primary_action.length < 4) {
+        errors.push('behavioral_intent.primary_action must be a string of at least 4 chars');
+      }
+      if (typeof c.behavioral_intent.first_value_path !== 'string' || c.behavioral_intent.first_value_path.length < 8) {
+        errors.push('behavioral_intent.first_value_path must be a string of at least 8 chars');
+      }
+      if (typeof c.behavioral_intent.cognitive_budget !== 'number' || c.behavioral_intent.cognitive_budget < 1 || c.behavioral_intent.cognitive_budget > 5) {
+        errors.push('behavioral_intent.cognitive_budget must be an integer 1..5');
+      }
+      const validGoals = ['confidence', 'clarity', 'control', 'urgency', 'relief', 'delight'];
+      if (!validGoals.includes(c.behavioral_intent.psychological_goal)) {
+        errors.push(`behavioral_intent.psychological_goal must be one of: ${validGoals.join(', ')}`);
+      }
+    }
   }
 
   return {

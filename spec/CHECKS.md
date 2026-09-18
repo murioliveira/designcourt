@@ -85,6 +85,16 @@ That is the concrete reason this product exists: **the ban was written in prose 
 | DC-403 | `contract-ban-violated` | blocker | the artifact violates a ban listed in `contract.bans` |
 | DC-404 | `contract-section-missing` | major | a section declared in `contract.layout_plan` that does not exist in the artifact |
 
+## DC-5xx: behavioral psychology and craft (v0.2.0)
+
+| id | tell_id | severity | detects |
+|---|---|---|---|
+| DC-501 | `competing-ctas` | blocker | two or more primary-styled CTAs in the same section, violating Hick's Law and splitting attention |
+| DC-502 | `dead-empty-state` | major | empty state without actionable guidance or trigger to reach first value |
+| DC-503 | `concentric-radii` | minor | nested border radius breaking concentricity (outer radius must equal inner radius plus padding) |
+| DC-504 | `non-tabular-numbers` | minor | numeric data or metrics lacking tabular-nums font variant for clean vertical alignment |
+| DC-505 | `cognitive-overload-wall` | major | wall of 4+ equal-weight cards with zero visual anchor or featured item |
+
 ---
 
 ## Implementation notes for W2

@@ -1,7 +1,7 @@
 {
   "name": "designcourt",
-  "version": "0.2.0",
-  "description": "The behavioral decision layer and deterministic design arbitrator for AI agents.",
+  "version": "0.3.0",
+  "description": "Universal design decision arbitrator and visual craft skill for AI coding agents.",
   "type": "module",
   "license": "MIT",
   "engines": {

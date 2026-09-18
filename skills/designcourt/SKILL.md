@@ -1,7 +1,7 @@
 ---
 name: designcourt
-description: "Universal design decision arbitrator and visual craft engine for AI coding agents. Operates at Start (Intent & Blueprints), Middle (Craft & Surface Physics), and End (Visual Gate & Self-Healing Patch). Replaces Refero, Mobbin, Impeccable, HeroUI Pro, and Rams.ai."
-version: "0.3.0"
+description: "Universal design decision arbitrator and visual craft engine for AI coding agents. Includes the Court Design System (CDS) with physical tokens, aesthetic flavors, and micro-craft component primitives. Operates at Start, Middle, and End to eliminate the 'normal' and produce world-class UI."
+version: "0.4.0"
 author: "DesignCourt Team"
 metadata:
   framework: "agnostic"
@@ -9,9 +9,9 @@ metadata:
   replaces: ["refero", "mobbin", "impeccable", "heroui-pro-design-taste", "rams-ai"]
 ---
 
-# DesignCourt v0.3.0 — The Universal Design Arbitrator
+# DesignCourt v0.4.0 — The Universal Design Arbitrator & Court Design System (CDS)
 
-DesignCourt transforms AI coding agents from blind code generators into intentional design architects. It operates across the entire generation lifecycle: **Start (Intent & Blueprints)**, **Middle (Craft & Surface Physics)**, and **End (Visual Arbitration & Self-Healing)**.
+DesignCourt transforms AI coding agents from blind code generators into intentional design architects. It operates across the entire generation lifecycle: **Start (Intent & Blueprints)**, **Middle (Craft & Court Design System)**, and **End (Visual Arbitration & Self-Healing)**.
 
 ---
 
@@ -37,102 +37,168 @@ Defina 3 variáveis mandatórias no plano mental:
    - Elimine o "Design da Esperança" (telas e dashboards vazios esperando dados).
    - Toda área vazia deve conter: (a) estado de pré-visualização, (b) 1 botão com ação direta para gerar o primeiro dado, ou (c) fluxo de onboarding acelerado.
 
-### 1.2 Blueprints Canônicos (Zero Alucinação Estrutural)
+### 1.2 Blueprints Canônicos
 
-| Blueprint | Estrutura Canônica | Quando Usar |
-|---|---|---|
-| `split-hero-proof` | 60% esquerda (Headline com tracking negativo, proposta única, CTA primário) + 40% direita (Terminal interativo, preview funcional de UI ou métrica real). | Homepages, DevTools, B2B SaaS. |
-| `metrics-ledger-strip` | Grid de 3 ou 4 cards métricos: valor grande no topo, sparkline/gráfico oposto à label, 1 card destacado como âncora principal. Números sempre em `tabular-nums`. | Visão geral de dashboards, tesouraria, analytics. |
-| `decision-ladder` | Tabela ou cards de precificação com quebra intencional de simetria: plano recomendado 10-15% mais alto, com borda sutil de destaque e badge de validação. | Planos, tiers, seletores de modo. |
-| `master-detail-workspace` | Sidebar persistente à esquerda (240-280px) com navegação semântica + Header contextual + Área de trabalho com tabela/grid denso e painel lateral de inspeção. | Painéis operacionais, CRMs, consoles de infraestrutura. |
-
-### 1.3 Física das Superfícies & Cores
-
-* **Elevação por Camadas Neutras (Não use preto puro `#000000`):**
-  - Fundo base: `#090d12` ou `#0b0f17` (profundidade ardósia).
-  - Superfície primária (cards, sidebar): `#0f1520` ou `#121927`.
-  - Superfície elevada (dropdowns, modais): `#172030`.
-* **Micro-Bordas de 1px (Subtle Border Physics):**
-  - Dark mode: `border: 1px solid rgba(255, 255, 255, 0.07)`.
-  - Light mode: `border: 1px solid rgba(0, 0, 0, 0.08)`.
-  - Destaque ativo: `border: 1px solid rgba(56, 189, 248, 0.4)`.
-* **Uma Única Família de Destaque (Single Accent Rule):**
-  - Escolha 1 cor de acento (ex: azul safira ou ciano).
-  - Cores semânticas de status (verde sucesso, vermelho erro, âmbar alerta) são **indicadores de estado**, usados apenas em badges e pontos de status com opacidade suave (`bg-emerald-500/10 text-emerald-400`).
+* `split-hero-proof`: 60% esquerda (Headline com tracking negativo, proposta única, CTA primário) + 40% direita (Terminal interativo, preview funcional de UI ou métrica real).
+* `metrics-ledger-strip`: Grid de 3 ou 4 cards métricos: valor grande no topo, sparkline oposto à label, 1 card destacado como âncora principal. Números em `tabular-nums`.
+* `decision-ladder`: Tabela ou cards de precificação com quebra intencional de simetria: plano recomendado 10-15% mais alto, com borda sutil de destaque e badge de validação.
+* `master-detail-workspace`: Sidebar persistente à esquerda (240-280px) com navegação semântica + Header contextual + Área de trabalho com tabela densa e painel lateral de inspeção.
 
 ---
 
-## 2. MEIO: O Construtor de Craft (Craft Execution)
+## 2. COURT DESIGN SYSTEM (CDS): OS 3 EIXOS DE CRAFT TANGÍVEL
 
-Durante a escrita do código, o agente aplica regras de acabamento que eliminam a impressão de "gerado por IA".
+Para arrancar o agente da mediocridade estatística ("o normal"), o CDS fornece tokens físicos, arquétipos de estilo fechados e primitivas anatômicas com micro-craft.
 
-### 2.1 Geometria Concêntrica dos Raios (Concentric Radii)
+### EIXO 1: Tokens Físicos Opinados (The Hairline & Surface Physics)
 
-Em qualquer elemento filho aninhado dentro de um container com padding:
-$$R_{exterior} = R_{interior} + Padding$$
-* Exemplo correto: Card com `border-radius: 16px`, `padding: 12px` → Imagem/Badge interna deve ter `border-radius: 4px`.
-* Erro fatal: Container externo com raio menor ou igual ao elemento interno (cria cantos deformados).
+Cole este bloco `:root` como fundação inegociável em interfaces modernas:
 
-### 2.2 Hierarquia Estrita de Botões & Ações
+```css
+:root {
+  /* 1. Superfícies de Profundidade Abissal (Sem #000000 puro) */
+  --surface-canvas: #090b0e;
+  --surface-base: #11141a;
+  --surface-raised: #181d26;
+  --surface-overlay: #202632;
+  --surface-hover: #262e3d;
 
-* **1 Único CTA Primário por Seção:**
-  - Botão preenchido sólido (`btn-primary`): Reservado para a ação de maior valor da página.
-  - Ações secundárias: Sempre `variant="outline"`, `variant="ghost"` ou texto com ícone sutil.
-  - Ações destrutivas: Fundo suave com texto vermelho (`bg-rose-500/10 text-rose-400`), nunca competindo com o botão primário.
-  - Rota de fuga: Todo fluxo modal ou cartão de ação deve ter botão claro de Cancelar/Fechar.
+  /* 2. Micro-Física das Bordas (The Hairline System) */
+  --border-hairline: 1px solid rgba(255, 255, 255, 0.07);
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+  --border-active: 1px solid rgba(255, 255, 255, 0.24);
+  --border-focus: 1px solid rgba(56, 189, 248, 0.5);
 
-### 2.3 Tipografia e Números Tabulares
+  /* 3. Luz Superior e Sombras Multi-Camadas (Sem Slop Shadows) */
+  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 12px 32px -4px rgba(0, 0, 0, 0.3);
+  --shadow-btn: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-dropdown: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 8px 24px -2px rgba(0, 0, 0, 0.5);
 
-* **Números e Finanças:**
-  - Sempre aplique `font-variant-numeric: tabular-nums` em moedas, contadores, timestamps, tabelas e IDs. Evita que os dígitos tremam em atualizações ou desalinho em colunas.
-* **Alinhamento Óptico:**
-  - Números de destaque (hero numbers) devem alinhar visualmente com textos menores adjacentes usando `line-height: 1` e ajuste fino.
-* **Hierarquia Textual:**
-  - Títulos curtos em Title Case ou Sentence case. Nunca ALL CAPS gritante.
-  - Textos de apoio limitados a 2-3 linhas no máximo.
+  /* 4. Tipografia de Alta Densidade e Contraste */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-inverse: #ffffff;
 
-### 2.4 Respiro e Gestão de Containers
+  /* 5. Acento Único e Estados Semânticos com Glow Suave */
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-glow: rgba(2, 132, 199, 0.25);
+  --status-emerald-bg: rgba(16, 185, 129, 0.12);
+  --status-emerald-text: #34d399;
+  --status-emerald-ring: rgba(52, 211, 153, 0.25);
 
-* **Propriedade do Espaçamento:**
-  - O container pai é quem detém o padding (`p-4`, `p-6`). Elementos filhos não adicionam padding externo redundante.
-  - Grid de 4px / 8px uniforme: `gap-2` (8px), `gap-4` (16px), `gap-6` (24px), `gap-8` (32px).
-* **Elementos Inline Contidos:**
-  - Badges, chips e tags nunca devem ocupar 100% da largura do pai; devem abraçar seu conteúdo (`w-fit` ou `inline-flex`).
+  /* 6. Geometria e Ritmo */
+  --radius-outer: 12px;
+  --radius-inner: 6px;
+  --font-mono-tabular: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+```
+
+### EIXO 2: Sabores de Design (Design Flavors)
+
+O agente deve escolher expressamente 1 sabor estético antes de desenhar:
+
+1. **`flavor: linear-craft` (Engenharia de Precisão Dark):**
+   - Micro-alturas estritas: botões compactos (`h-8` de 32px), tags de 20px.
+   - Inset top-light de 1px em todos os cards e modais (`inset 0 1px 0 rgba(255,255,255,0.08)`).
+   - Textos ultra-nítidos: tracking `-0.015em` em corpo, `-0.03em` em display.
+
+2. **`flavor: stripe-tactile` (Fintech Tangível & Luz Volumétrica):**
+   - Botões físicos táteis com gradiente 180deg e sensação de botão físico pressionável.
+   - Linhas de divisória sutilmente destacadas e contrastes elegantes.
+   - Sombras compostas difusas com raio de 24px e difusão limpa.
+
+3. **`flavor: mercury-editorial` (Tipografia Imponente & Arquitetura Espacial):**
+   - Títulos imponentes com proporções generosas e espaçamento escultural.
+   - Grids com linhas de corte explícitas de 1px.
+   - Números tabulares majestosos para grandes transações financeiras.
+
+### EIXO 3: Primitivas Anatômicas com Micro-Craft
+
+O agente nunca monta componentes com CSS cru e ingênuo. Ele usa a anatomia sênior do CDS:
+
+#### 1. Botão Primário Tátil (O Botão "Stripe/Linear Tier"):
+```css
+.cds-btn-primary {
+  height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-inner);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%), var(--accent);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-btn);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: filter 0.12s ease, transform 0.08s ease;
+  user-select: none;
+}
+.cds-btn-primary:hover {
+  filter: brightness(1.08);
+}
+.cds-btn-primary:active {
+  transform: translateY(0.5px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+```
+
+#### 2. Card com Luz Ambiente Superior:
+```css
+.cds-card {
+  background-color: var(--surface-base);
+  border: var(--border-hairline);
+  border-radius: var(--radius-outer);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.cds-card.is-featured {
+  background-color: var(--surface-raised);
+  border: var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(2, 132, 199, 0.4), 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+}
+```
+
+#### 3. Status Pill com Anel Volumétrico (Soft Ring):
+```css
+.cds-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background-color: var(--status-emerald-bg);
+  color: var(--status-emerald-text);
+  border: 1px solid var(--status-emerald-ring);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.cds-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--status-emerald-text);
+  box-shadow: 0 0 8px var(--status-emerald-text);
+}
+```
 
 ---
 
-## 3. FIM: O Árbitro Visual & Motor de Self-Healing (Visual Gate & Patch Engine)
+## 3. FIM: Micro-Craft Enforcer & Self-Healing
 
-Após gerar o código, o agente não finaliza antes de executar o **Protocolo de Auto-Auditoria Visual**.
+Após gerar o código, audite se os 5 mandamentos invisíveis foram cumpridos:
 
-### 3.1 Protocolo de Percepção Humana (Os 3 Testes)
+1. **Inset Top Light Presente:** Todo card ou botão elevado tem sua linha de luz de 1px no topo?
+2. **Text Smoothing Ativo:** `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;` declarados no `body`?
+3. **Tracking Calibrado:** Títulos têm tracking levemente negativo (`-0.02em` a `-0.03em`) para evitar letras esparsas de IA?
+4. **Alinhamento Tabular Rígido:** Moedas, horas e métricas têm `font-variant-numeric: tabular-nums`?
+5. **Radiação Concêntrica Perfeita:** Elemento interno tem raio $R_{int} = R_{ext} - Padding$?
 
-1. **O Teste do Borrão (Squint Test):**
-   - Ao semicerrar os olhos ou desfocar a tela: A hierarquia sobrevive? O botão primário e o dado mais importante continuam evidentes, ou a página virou um mosaico homogêneo de caixas cinzas?
-2. **O Teste da Lei de Hick (Zero Competição):**
-   - Existem dois botões com cores saturadas gritando na mesma tela? Se sim, rebaixe um para secundário imediatamente.
-3. **O Teste da Veracidade dos Dados:**
-   - A interface tem nomes reais e verossímeis de contexto, ou foi preenchida com preguiça ("Acme Corp", "John Doe", gráficos de linha reta)?
-
-### 3.2 Motor de Self-Healing (Patches Diretos)
-
-Se uma falha for detectada, **aplique o patch prescritivo imediatamente** em vez de simplificar a interface para um esqueleto feio:
-
-* **Falha: Competição de CTAs (DC-501)**
-  * *Patch:* Mantenha o botão de maior valor como `btn-primary` (sólido). Altere o segundo para `btn-secondary` (`background: transparent; border: 1px solid var(--border)`).
-* **Falha: Empty State Morto (DC-502)**
-  * *Patch:* Adicione ao centro do container vazio um ícone ilustrativo suave de 32px, um título descritivo do benefício e um botão direto de ação: `<button class="btn btn-primary">Criar primeiro registro</button>`.
-* **Falha: Raio Não-Concêntrico (DC-503)**
-  * *Patch:* Calcule `inner_radius = Math.max(0, outer_radius - padding)`. Aplique `border-radius: inner_radius` no elemento interno.
-* **Falha: Números sem Alinhamento Tabular (DC-504)**
-  * *Patch:* Injete no seletor da métrica ou tabela: `font-variant-numeric: tabular-nums; font-feature-settings: "tnum";`.
-* **Falha: Parede de Cards Monótona (DC-505)**
-  * *Patch:* Destaque o card central/recomendado com `border-color: var(--accent)`, um badge de "Mais Popular" no topo e elevação ligeiramente superior (`translate-y: -4px`).
-
----
-
-## 4. MCP Tools Integradas (Opcional quando operando como servidor)
-
-* `designcourt_blueprint`: Fornece a estrutura semântica HTML/CSS para qualquer um dos 4 blueprints canônicos.
-* `designcourt_arbitrate`: Avalia o código gerado frente aos 3 testes de percepção humana e devolve o patch de autocorreção.
-* `designcourt_self_heal`: Recebe o código imperfeito e retorna o diff corrigido com acabamento de alto padrão.
+Se faltar qualquer item, injete o patch corretivo e finalize.

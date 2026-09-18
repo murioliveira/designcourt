@@ -40,6 +40,12 @@ const TEST_CASES = [
     file: 'test5_complete_v02_pipeline.html',
     expectedTells: [],
     expectedVerdict: 'clean'
+  },
+  {
+    name: 'Teste 6: Court Design System Masterpiece (Linear/Stripe Craft, Inset Lights, Hairlines)',
+    file: 'test6_design_system_masterpiece.html',
+    expectedTells: [],
+    expectedVerdict: 'clean'
   }
 ];
 
@@ -73,7 +79,7 @@ for (let i = 0; i < TEST_CASES.length; i++) {
   const verdict = judgeHtml({ html, file: tc.file });
   const detectedTells = verdict.findings.map(f => f.tell_id);
 
-  console.log(`[EXECUCAO ${i + 1}/5] ${tc.name}`);
+  console.log(`[EXECUCAO ${i + 1}/${TEST_CASES.length}] ${tc.name}`);
   console.log(`  Arquivo: ${tc.file}`);
   console.log(`  Veredito: ${verdict.verdict.toUpperCase()}`);
   console.log(`  Slop Index: ${verdict.score.slop_index} | Falhas Comportamentais: ${verdict.score.behavioral_flaws}`);
@@ -112,7 +118,7 @@ for (let i = 0; i < TEST_CASES.length; i++) {
 
 console.log('================================================================');
 if (allPassed) {
-  console.log('STATUS GERAL: 5/5 EXECUCOES VALIDADAS COM SUCESSO NO v0.2.0');
+  console.log(`STATUS GERAL: ${TEST_CASES.length}/${TEST_CASES.length} EXECUCOES VALIDADAS COM SUCESSO NO v0.3 / v0.4 (CDS)`);
 } else {
   console.log('STATUS GERAL: HOUVE FALHAS NA BATERIA');
   process.exit(1);

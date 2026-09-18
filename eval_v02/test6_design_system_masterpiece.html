@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0e">
+  <title>Aura Financial Core | Court Design System v0.4</title>
+  <style>
+    /* ==========================================================================
+       COURT DESIGN SYSTEM (CDS) - BASE TOKENS (EIXO 1)
+       Flavor: linear-craft / stripe-tactile
+       ========================================================================== */
+    :root {
+      /* 1. Superficies de Profundidade Abissal */
+      --surface-canvas: #090b0e;
+      --surface-base: #11141a;
+      --surface-raised: #181d26;
+      --surface-overlay: #202632;
+      --surface-hover: #1c222c;
+
+      /* 2. Micro-Fisica das Bordas (The Hairline System) */
+      --border-hairline: 1px solid rgba(255, 255, 255, 0.07);
+      --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
+      --border-active: 1px solid rgba(255, 255, 255, 0.22);
+      --border-focus: 1px solid rgba(2, 132, 199, 0.6);
+      --border-brand-cube: 1px solid rgba(255, 255, 255, 0.2);
+      --border-btn-primary: 1px solid rgba(255, 255, 255, 0.15);
+      --border-nav-active: 1px solid rgba(2, 132, 199, 0.35);
+
+      /* 3. Luz Superior e Sombras Multi-Camadas */
+      --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 12px 32px -4px rgba(0, 0, 0, 0.35);
+      --shadow-card-featured: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(2, 132, 199, 0.5), 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+      --shadow-btn: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 1px 2px 0 rgba(0, 0, 0, 0.45);
+      --shadow-kbd: inset 0 -1px 0 0 rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-text-btn: 0 1px 1px rgba(0, 0, 0, 0.35);
+
+      /* 4. Tipografia de Alta Densidade e Contraste */
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-tertiary: #94a3b8;
+      --text-inverse: #ffffff;
+
+      /* 5. Acento Unico e Gradientes Tatil */
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --accent-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      --btn-primary-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%), var(--accent);
+      --status-emerald-bg: rgba(16, 185, 129, 0.12);
+      --status-emerald-text: rgba(52, 211, 153, 0.95);
+      --status-emerald-ring: rgba(52, 211, 153, 0.25);
+
+      /* 6. Geometria Concentrica */
+      --radius-outer: 14px;
+      --radius-inner: 6px;
+      --radius-pill: 9999px;
+      --space-pad: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--surface-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       APP SHELL & LAYOUT
+       ========================================================================== */
+    .app-viewport {
+      display: flex;
+      min-height: 100dvh;
+    }
+
+    .sidebar {
+      width: 256px;
+      background-color: var(--surface-base);
+      border-right: var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      height: 60px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: var(--border-hairline);
+    }
+
+    .brand-cube {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-inner);
+      background: var(--accent-gradient);
+      border: var(--border-brand-cube);
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-inverse);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-menu {
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .menu-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 12px 6px 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: var(--radius-inner);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.is-active {
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
+      border: var(--border-nav-active);
+      font-weight: 600;
+    }
+
+    .nav-counter {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-overlay);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      border: var(--border-hairline);
+    }
+
+    /* Workspace Content */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .workspace-header {
+      height: 60px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--border-hairline);
+      background-color: var(--surface-canvas);
+    }
+
+    .trail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .trail-active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-base);
+      border: var(--border-hairline);
+      padding: 5px 12px;
+      border-radius: var(--radius-inner);
+      color: var(--text-tertiary);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .kbd {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--surface-raised);
+      border: var(--border-hairline);
+      box-shadow: var(--shadow-kbd);
+      font-size: 10px;
+      font-family: monospace;
+      color: var(--text-secondary);
+    }
+
+    .header-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       CDS COMPONENT PRIMITIVES (EIXO 3)
+       ========================================================================== */
+    .cds-btn-primary {
+      height: 32px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-inner);
+      border: var(--border-btn-primary);
+      background: var(--btn-primary-gradient);
+      color: var(--text-inverse);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-btn);
+      text-shadow: var(--shadow-text-btn);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cds-btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .cds-btn-primary:active {
+      transform: translateY(0.5px);
+    }
+
+    .cds-btn-ghost {
+      height: 32px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-inner);
+      border: var(--border-hairline);
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .cds-btn-ghost:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .canvas-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .headline-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .title-h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .title-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 4px;
+      max-width: 65ch;
+    }
+
+    /* Metrics Strip */
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cds-card {
+      background-color: var(--surface-base);
+      border: var(--border-hairline);
+      border-radius: var(--radius-outer);
+      padding: var(--space-pad);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .cds-card.is-featured {
+      background-color: var(--surface-raised);
+      border: var(--border-subtle);
+      box-shadow: var(--shadow-card-featured);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .card-num {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      color: var(--text-primary);
+    }
+
+    .card-foot {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* CDS Status Pill */
+    .cds-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--status-emerald-bg);
+      color: var(--status-emerald-text);
+      border: 1px solid var(--status-emerald-ring);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .cds-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--status-emerald-text);
+      box-shadow: 0 0 6px var(--status-emerald-text);
+    }
+
+    /* Master Table Component */
+    .cds-table-block {
+      background-color: var(--surface-base);
+      border: var(--border-hairline);
+      border-radius: var(--radius-outer);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .block-bar {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--border-hairline);
+    }
+
+    .bar-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .stream-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .stream-table th {
+      padding: 9px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--surface-canvas);
+      border-bottom: var(--border-hairline);
+    }
+
+    .stream-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      border-bottom: var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    .stream-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stream-table tr:hover td {
+      background-color: var(--surface-hover);
+    }
+
+    .t-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .code-tag {
+      font-family: monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: var(--radius-inner);
+      background-color: var(--surface-overlay);
+      border: var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-viewport" data-mock="aura-telemetry">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-cube">A</div>
+        <div class="brand-meta">
+          <span class="brand-name">Aura Core</span>
+          <span class="brand-tag">CDS Engine v0.4</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <span class="menu-header">Motor de Tesouraria</span>
+        <a href="#custodia" class="nav-item is-active">
+          <span>Custodia Primaria</span>
+          <span class="nav-counter">Live</span>
+        </a>
+        <a href="#liquidacao" class="nav-item">
+          <span>Lotes Liquidados</span>
+          <span class="nav-counter">42</span>
+        </a>
+        <a href="#garantias" class="nav-item">
+          <span>Colaterais CVM</span>
+        </a>
+        <span class="menu-header" style="margin-top: 14px;">Infraestrutura</span>
+        <a href="#gateways" class="nav-item">
+          <span>Conectores Bacen</span>
+        </a>
+        <a href="#chaves" class="nav-item">
+          <span>Chaves Criptograficas</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="workspace-header">
+        <div class="trail">
+          <span>Ambiente Institucional</span>
+          <span>/</span>
+          <span class="trail-active">Liquidacao e Risco</span>
+        </div>
+        <div class="header-group">
+          <div class="search-trigger">
+            <span>Buscar lote, hash ou chave...</span>
+            <span class="kbd">Cmd K</span>
+          </div>
+          <button class="cds-btn-ghost">Exportar</button>
+          <button class="cds-btn-primary">Criar Remessa Instantanea</button>
+        </div>
+      </header>
+
+      <div class="canvas-body">
+        <div class="headline-row">
+          <div>
+            <h1 class="title-h1">Controle de Custodia e Compensacao</h1>
+            <p class="title-sub">Operacoes em tempo real liquidadas via barramento SPB com integridade de prova criptografica.</p>
+          </div>
+        </div>
+
+        <!-- mock -->
+        <!-- Eixo 2 & 3: Strip Metrics com Inset Light e Card Featured Ancora -->
+        <section class="strip-grid">
+          <div class="cds-card is-featured">
+            <div class="card-top">
+              <span class="card-label">Volume Sob Custodia</span>
+              <span class="cds-status-pill">
+                <span class="cds-status-dot"></span>
+                Auditoria Ok
+              </span>
+            </div>
+            <div class="card-num">R$ 284.190.500,00</div>
+            <div class="card-foot">Conciliacao automatica ha 2 min (fonte: Selic)</div>
+          </div>
+
+          <div class="cds-card">
+            <div class="card-top">
+              <span class="card-label">Compensacao em D+0</span>
+              <span class="cds-status-pill">
+                <span class="cds-status-dot"></span>
+                99.9%
+              </span>
+            </div>
+            <div class="card-num">R$ 41.800.220,00</div>
+            <div class="card-foot">64 ordens liquidadas hoje</div>
+          </div>
+
+          <div class="cds-card">
+            <div class="card-top">
+              <span class="card-label">Reserva Colateral</span>
+              <span class="card-foot">Cobertura 145%</span>
+            </div>
+            <div class="card-num">R$ 90.000.000,00</div>
+            <div class="card-foot">Bloqueio fiduciario ativo</div>
+          </div>
+
+          <div class="cds-card">
+            <div class="card-top">
+              <span class="card-label">Rejeicoes na Fila</span>
+              <span class="card-foot">Fila Limpa</span>
+            </div>
+            <div class="card-num">0</div>
+            <div class="card-foot">Zero inconformidades</div>
+          </div>
+        </section>
+
+        <!-- mock -->
+        <!-- Eixo 3: Master Table com Hairline, Inset Top Light e Numeros Tabulares -->
+        <section class="cds-table-block">
+          <div class="block-bar">
+            <h2 class="bar-title">Ordens de Liquidacao em Andamento</h2>
+            <button class="cds-btn-ghost">Filtros Avancados</button>
+          </div>
+
+          <table class="stream-table">
+            <thead>
+              <tr>
+                <th>Lote Identificador</th>
+                <th>Instituicao Cedente</th>
+                <th>Volume Liquidado</th>
+                <th>Taxa Over-Selic</th>
+                <th>Estado de Compensacao</th>
+              </tr>
+            </thead>
+            <tbody data-mock="aura-records">
+              <tr>
+                <td><span class="code-tag">AUR-9011</span></td>
+                <td>Banco Safra Digital</td>
+                <td class="t-num">R$ 14.500.000,00</td>
+                <td class="t-num">0.14% a.m. <!-- mock --></td>
+                <td>
+                  <span class="cds-status-pill">
+                    <span class="cds-status-dot"></span>
+                    Liquidado D+0
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">AUR-9012</span></td>
+                <td>BTG Pactual Asset</td>
+                <td class="t-num">R$ 28.000.000,00</td>
+                <td class="t-num">0.12% a.m. <!-- mock --></td>
+                <td>
+                  <span class="cds-status-pill">
+                    <span class="cds-status-dot"></span>
+                    Liquidado D+0
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">AUR-9013</span></td>
+                <td>XP Institucional</td>
+                <td class="t-num">R$ 9.750.000,00</td>
+                <td class="t-num">0.15% a.m. <!-- mock --></td>
+                <td>
+                  <span class="cds-status-pill">
+                    <span class="cds-status-dot"></span>
+                    Liquidado D+0
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
